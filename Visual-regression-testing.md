@@ -26,18 +26,17 @@ For component/element visual regression baseline screenshots is created for each
 For example if one component is under visual regression and tests are executed for Chrome and FF browsers for Win and MacOs, four separate screenshots will be generated and needs to be committed along with the test case code.
 
 ## Visual regression test cases failure debug. 
-All test cases that related to the visual regression has `visual regression` or `visual check` as a part of it name. (TODO: need to be refactored to the one of the following naming pattern to avoid confusion). 
-
 Visual regression test case is indicate the mismatch of the baseline screenshot and actual screenshot (in percents). 
 If baseline screenshot and actual screenshot doesn’t much the particular test case will fail with error of mismatch percentage. (Some test cases needs to be refactored to provide more meaningful error message.)
 
 In case of the visual regression test case if failing: 
 * test case is needs to be reexecuted from the local environment on the Saucelabs side on the env on which tests case were failed. 
-* difference screenshot needs to be evaluated by PR owner.  
+* difference screenshot needs to be evaluated by PR owner. In the `.tmp/diff` folder you will be able to find the screenshot with mismatch highlighted in purple color.  
 
 
 In case if the PR is introduced unexpected change, it needs to be fixed without merging any unexpected change to the main branch.  
 In case if change to the component is expected, baseline screenshot needs to be replaced with actual screenshot. (By moving the screenshot form the `.tmp/actual` folder to the `e2e/wdio/baselineScreenshots/platform or core/<component_name>/<browser_name>` folder).
 New added (new approved baseline) screenshots need to be committed to this PR. 
 
-All baseline screenshot images is generated on the Saucelabs side. 
+All baseline screenshots needs to be generated on the Saucelabs side. (the same environment on which actual testing form the CI will be performed). Images generated during the local tests execution can't be used as a baseline screenshots, unless that all environment parameters 
+has complete match (OS version, Browser version, screen resolution)
